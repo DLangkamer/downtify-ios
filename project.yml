@@ -1,0 +1,56 @@
+name: Downtify
+options:
+  bundleIdPrefix: com.lorena
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "0.8.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Downtify:
+    type: application
+    platform: iOS
+    sources:
+      - Downtify
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lorena.downtify
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        # CarPlay: a permissão de áudio da Apple só vale no simulador (builds para aparelho continuam sem entitlement)
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Config/Downtify.entitlements
+    info:
+      path: Downtify/Info.plist
+      properties:
+        CFBundleDisplayName: Downtify
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
+          UIImageRespectsSafeAreaInsets: false
+        NSCameraUsageDescription: "A câmera lê o QR code de pareamento do seu servidor Downtify."
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UIBackgroundModes:
+          - audio
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: "O Downtify procura o seu servidor na rede local."
+        NSBonjourServices:
+          - _downtify._tcp
+        UIFileSharingEnabled: false
+        ITSAppUsesNonExemptEncryption: false
